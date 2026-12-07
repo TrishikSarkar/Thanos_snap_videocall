@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanos Snap Cam — Live Video Call Particle Effect</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="stage-wrap">
+        <video id="webcamVideo" playsinline muted hidden></video>
+        <canvas id="stageCanvas" aria-label="Live Thanos Snap Camera Feed"></canvas>
+
+        <!-- Startup / Loading Overlay -->
+        <div id="loadingOverlay" class="overlay-card">
+          <div class="gauntlet-orb" aria-hidden="true"></div>
+          <h1>Thanos Snap Cam</h1>
+          <p id="statusText">Initializing camera &amp; hand-tracking AI...</p>
+          <button id="startBtn" class="btn btn-primary" hidden>Enable Camera</button>
+        </div>
+
+        <!-- Top HUD -->
+        <header class="hud-top ui-chrome">
+          <div class="status-pill">
+            <span id="stateDot" class="dot dot-idle"></span>
+            <span id="stateLabel">LOADING</span>
+            <span class="sep">•</span>
+            <span id="fpsLabel">-- FPS</span>
+          </div>
+
+          <div class="hud-right">
+            <label class="select-wrap" title="Select Camera">
+              <select id="cameraSelect" aria-label="Camera source"></select>
+            </label>
+            <button id="guideBtn" class="btn btn-ghost" type="button">
+              Video Call Setup
+            </button>
+          </div>
+        </header>
+
+        <!-- Hand Snap Meter (visible when Hand Debug is on) -->
+        <aside id="debugPanel" class="debug-panel ui-chrome" hidden>
+          <div class="debug-row">
+            <span>Snap State</span>
+            <strong id="dbgSnapState">IDLE</strong>
+          </div>
+          <div class="debug-row">
+            <span>Thumb-Middle Pinch</span>
+            <div class="meter-track">
+              <div id="dbgPinchBar" class="meter-fill"></div>
+            </div>
+          </div>
+          <div class="debug-row">
+            <span>Sensitivity</span>
+            <input id="sensitivitySlider" type="range" min="0.6" max="1.5" step="0.05" value="1.0" />
+          </div>
+        </aside>
+
+        <!-- Bottom Floating Control Dock -->
+        <nav class="control-dock ui-chrome" aria-label="Effect controls">
+          <button id="snapBtn" class="btn btn-accent" type="button" title="Trigger snap (Space)">
+            Snap Now <kbd>Space</kbd>
+          </button>
+          <button id="reformBtn" class="btn btn-ghost" type="button" title="Reform (R)">
+            Reform <kbd>R</kbd>
+          </button>
+          <button id="bgBtn" class="btn btn-ghost" type="button" title="Capture clean background (B)">
+            Refresh BG <kbd>B</kbd>
+          </button>
+          <button id="debugBtn" class="btn btn-ghost" type="button" title="Toggle hand skeleton (D)">
+            Hand Debug <kbd>D</kbd>
+          </button>
+          <button id="micBtn" class="btn btn-ghost" type="button" title="Use microphone to boost snap accuracy">
+            Mic Boost: Off
+          </button>
+          <button id="autoReformBtn" class="btn btn-ghost is-active" type="button" title="Automatically reform after disintegration">
+            Auto Reform: On
+          </button>
+          <button id="cleanFeedBtn" class="btn btn-ghost" type="button" title="Hide UI for OBS / Video Calls (H)">
+            Clean Feed <kbd>H</kbd>
+          </button>
+        </nav>
+
+        <!-- Subtle floating hint when in Clean Feed mode -->
+        <div id="cleanHint" class="clean-hint" hidden>
+          Press <kbd>H</kbd> to show controls
+        </div>
+      </div>
+    </main>
+
+    <!-- Video Call / OBS Virtual Camera Guide -->
+    <dialog id="guideDialog" class="guide-dialog">
+      <div class="dialog-head">
+        <h2>Use in Zoom, Google Meet, or Discord</h2>
+        <button id="closeGuideBtn" class="btn btn-ghost" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="dialog-body">
+        <p>
+          Browsers can't register as a system virtual camera directly, so you can route this live effect into any video call in 30 seconds using <strong>OBS Studio</strong> (free):
+        </p>
+        <ol>
+          <li>Click <strong>Clean Feed (H)</strong> to hide all buttons and overlays so only your video is visible.</li>
+          <li>In <strong>OBS Studio</strong>, add a <strong>Window Capture</strong> (selecting this browser window) or a <strong>Browser Source</strong> pointing to <code>http://localhost:5173</code>.</li>
+          <li>Click <strong>Start Virtual Camera</strong> in OBS.</li>
+          <li>In <strong>Zoom / Google Meet / Discord</strong>, choose <strong>OBS Virtual Camera</strong> as your camera!</li>
+        </ol>
+        <p class="tip">
+          <strong>Tip:</strong> For the cleanest "empty room" behind you when you vanish, step out of frame for 1 second and press <code>B</code> (Refresh BG), or let the adaptive background learn your room automatically.
+        </p>
+      </div>
+    </dialog>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

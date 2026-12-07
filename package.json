@@ -1,0 +1,10 @@
+{
+  "name": "thanos-snap-cam",
+  "version": "1.0.0",
+  "description": "Real-time Thanos Snap hand-tracking & particle disintegration camera filter for live video calls.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}
